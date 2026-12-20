@@ -312,19 +312,31 @@
   }
 
   /* ----------------------------------------------------------
-   * Tab Switching
+   * Tab Switching (with URL hash deep-linking: #board / #estimator / #prompts)
    * ---------------------------------------------------------- */
-  $$(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.tab;
-      $$(".tab-btn").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-selected", String(b === btn));
-      });
-      $$(".tab-panel").forEach((panel) => {
-        panel.hidden = panel.id !== `tab-${target}`;
-      });
+  function activateTab(target, updateHash = false) {
+    const valid = ["board", "estimator", "prompts"];
+    const name = valid.includes(target) ? target : "board";
+    $$(".tab-btn").forEach((b) => {
+      const active = b.dataset.tab === name;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
     });
+    $$(".tab-panel").forEach((panel) => {
+      panel.hidden = panel.id !== `tab-${name}`;
+    });
+    if (updateHash) {
+      history.replaceState(null, "", `#${name}`);
+    }
+  }
+
+  $$(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab, true));
+  });
+
+  window.addEventListener("hashchange", () => {
+    const h = window.location.hash.replace("#", "");
+    if (h) activateTab(h, false);
   });
 
   /* ----------------------------------------------------------
@@ -1010,5 +1022,7 @@
     renderJobs();
     renderEstLines();
     renderPrompts();
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash) activateTab(initialHash, false);
   });
 })();
