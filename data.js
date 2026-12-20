@@ -9,8 +9,6 @@ window.RAVI_PORTFOLIO = {
     phoneHref: "tel:+918095793005",
     email: "ravikiranurl@gmail.com",
     emailHref: "mailto:ravikiranurl@gmail.com",
-    website: "ravikirancore.carrd.co",
-    websiteHref: "https://ravikirancore.carrd.co",
     summary:
       "Dependable, tech-savvy Bengaluru professional with practical experience in automotive technical advisory, retail floor operations, last-mile delivery, bike taxi mobility, and back-office work. Actively uses Generative AI tools to speed up research, draft clear updates, organize data, and stay sharp on daily tasks. Certified by Bosch Skills India with a Diploma in Computer Application.",
     additionalDetails:

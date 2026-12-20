@@ -1462,6 +1462,10 @@ input[type="range"]::-moz-range-thumb {
   gap: 12px;
 }
 
+.contact-cards > .contact-card.is-static {
+  grid-column: 1 / -1;
+}
+
 .contact-card {
   display: flex;
   flex-direction: column;

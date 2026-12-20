@@ -121,7 +121,7 @@
       el(
         "p",
         "mono",
-        `${data.profile.location} · ${data.profile.phone} · ${data.profile.email} · ${data.profile.website}`
+        `${data.profile.location} · ${data.profile.phone} · ${data.profile.email}`
       )
     );
     head.appendChild(el("p", "", data.profile.summary));
