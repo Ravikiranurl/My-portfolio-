@@ -664,9 +664,12 @@ window.createThreeScene = function createThreeScene(canvas, data, callbacks) {
   canvas.addEventListener("pointerdown", onPointerDown);
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", onPointerUp);
   canvas.addEventListener("wheel", onWheel, { passive: false });
   canvas.addEventListener("touchmove", onTouchMove, { passive: true });
   canvas.addEventListener("touchend", onTouchEnd, { passive: true });
+
+  const _tmpGoalPos = new THREE.Vector3();
 
   /* ----------------------------------------------------------
    * Render Loop
@@ -728,7 +731,8 @@ window.createThreeScene = function createThreeScene(canvas, data, callbacks) {
     camera.position.x += (flyX - camera.position.x) * (state.introDone ? lerp : 0.14);
     camera.lookAt(0, 0, 0);
 
-    heroRoot.position.lerp(targetRootPos.clone().multiplyScalar(easedIntro), lerp);
+    _tmpGoalPos.copy(targetRootPos).multiplyScalar(easedIntro);
+    heroRoot.position.lerp(_tmpGoalPos, lerp);
 
     if (state.autoRotate && !state.dragging && !state.reduceMotion) {
       state.targetYaw += rawDt * 0.15;
@@ -866,6 +870,7 @@ window.createThreeScene = function createThreeScene(canvas, data, callbacks) {
       canvas.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
       canvas.removeEventListener("wheel", onWheel);
       canvas.removeEventListener("touchmove", onTouchMove);
       canvas.removeEventListener("touchend", onTouchEnd);

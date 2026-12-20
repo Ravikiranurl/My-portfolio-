@@ -72,7 +72,10 @@
     $("#heroName").textContent = data.profile.name;
     $("#heroRoleLine").textContent = data.profile.roleLine;
     $("#heroSummary").textContent = data.profile.summary;
-    $("#heroAvailability").textContent = data.profile.availability;
+    const availEl = $("#heroAvailability");
+    if (availEl && data.profile.availability) {
+      availEl.textContent = data.profile.availability;
+    }
     $("#additionalDetailsText").textContent = data.profile.additionalDetails;
 
     // Certifications

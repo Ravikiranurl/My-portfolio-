@@ -11,11 +11,10 @@ window.RAVI_PORTFOLIO = {
     emailHref: "mailto:ravikiranurl@gmail.com",
     website: "ravikirancore.carrd.co",
     websiteHref: "https://ravikirancore.carrd.co",
-    availability: "Available for full-time roles on short / immediate notice",
     summary:
       "Dependable, tech-savvy Bengaluru professional with practical experience in automotive technical advisory, retail floor operations, last-mile delivery, bike taxi mobility, and back-office work. Actively uses Generative AI tools to speed up research, draft clear updates, organize data, and stay sharp on daily tasks. Certified by Bosch Skills India with a Diploma in Computer Application.",
     additionalDetails:
-      "Based in Bengaluru, Karnataka. Available for full-time roles on short/immediate notice. Comfortable working across customer-facing floors, field operations, and computer/AI-assisted workflows."
+      "Based in Bengaluru, Karnataka. Comfortable working across customer-facing floors, field operations, and computer/AI-assisted workflows."
   },
 
   pillars: [
