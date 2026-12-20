@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoOps AI — Service Floor Hub &amp; AI Ops Workbench</title>
+  <meta
+    name="description"
+    content="Interactive automotive service floor Kanban hub, transparent GST/insurance cost estimator, multi-lingual customer update generator, and AI operations prompt workbench built for Ravi Kiran."
+  />
+  <meta name="theme-color" content="#080c14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="autoops.css" />
+</head>
+<body>
+  <!-- App Top Bar -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <span class="app-logo" aria-hidden="true">AO</span>
+        <div>
+          <strong class="app-title">AutoOps AI</strong>
+          <span class="app-sub mono">Built by Ravi Kiran · Demo Data</span>
+        </div>
+      </div>
+
+      <nav class="app-tabs" role="tablist" aria-label="AutoOps workspaces">
+        <button type="button" class="tab-btn is-active" data-tab="board" role="tab" aria-selected="true">
+          Service Floor
+        </button>
+        <button type="button" class="tab-btn" data-tab="estimator" role="tab" aria-selected="false">
+          Cost &amp; Insurance
+        </button>
+        <button type="button" class="tab-btn" data-tab="prompts" role="tab" aria-selected="false">
+          AI Prompt Workbench
+        </button>
+      </nav>
+
+      <div class="app-header-actions">
+        <button type="button" id="newJobBtn" class="btn btn-primary btn-sm">+ New Job Card</button>
+        <a href="index.html" class="btn btn-ghost btn-sm">← Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: SERVICE FLOOR KANBAN ==================== -->
+    <section id="tab-board" class="tab-panel is-active" role="tabpanel">
+      <div class="panel-intro">
+        <div>
+          <span class="kicker mono">01 // SERVICE &amp; BODY SHOP OPERATIONS</span>
+          <h1>Service Floor Command Hub</h1>
+          <p class="lead">
+            Track job cards from intake to handover, flag insurance or parts delays, export CSV logs, and generate calm customer updates in 4 languages.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+          <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-sm">Reset Demo</button>
+        </div>
+      </div>
+
+      <!-- Live Computed KPI Strip -->
+      <div class="kpi-grid" aria-label="Live workshop summary">
+        <div class="kpi-card">
+          <span class="kpi-label mono">Active Jobs</span>
+          <strong class="kpi-value" id="kpiTotal">0</strong>
+        </div>
+        <div class="kpi-card is-emerald">
+          <span class="kpi-label mono">Ready for Delivery</span>
+          <strong class="kpi-value" id="kpiReady">0</strong>
+        </div>
+        <div class="kpi-card is-amber">
+          <span class="kpi-label mono">Pending Insurance</span>
+          <strong class="kpi-value" id="kpiInsurance">0</strong>
+        </div>
+        <div class="kpi-card is-cyan">
+          <span class="kpi-label mono">Parts Wait</span>
+          <strong class="kpi-value" id="kpiParts">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label mono">Open Est. Value</span>
+          <strong class="kpi-value" id="kpiValue">₹0</strong>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="jobSearch"
+            placeholder="Search job ID, vehicle, customer, or tech..."
+            aria-label="Search job cards"
+          />
+        </div>
+        <div class="chip-group" id="typeFilters" aria-label="Filter by job type">
+          <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="Periodic Service">Periodic Service</button>
+          <button type="button" class="filter-chip" data-filter="Body Shop">Body Shop</button>
+          <button type="button" class="filter-chip" data-filter="Insurance Claim">Insurance Claim</button>
+          <button type="button" class="filter-chip" data-filter="escalated">Escalated</button>
+        </div>
+        <div class="view-switch">
+          <button type="button" class="view-btn is-active" data-view="board">Board</button>
+          <button type="button" class="view-btn" data-view="list">Table</button>
+        </div>
+      </div>
+
+      <!-- Kanban Board -->
+      <div id="kanbanBoard" class="kanban-board" aria-label="Workshop status board">
+        <!-- Hydrated by autoops.js -->
+      </div>
+
+      <!-- Compact Table View -->
+      <div id="jobTableWrap" class="table-card" hidden>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Vehicle &amp; Work</th>
+              <th>Type</th>
+              <th>Stage</th>
+              <th>ETA</th>
+              <th>Est. Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="jobTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: COST & INSURANCE ESTIMATOR ==================== -->
+    <section id="tab-estimator" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-intro">
+        <div>
+          <span class="kicker mono">02 // TRANSPARENT ESTIMATION</span>
+          <h1>Service Cost &amp; Insurance Split Estimator</h1>
+          <p class="lead">
+            Build itemized repair estimates with GST, depreciation, and insurance coverage split—so customers always see clear numbers before work begins.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="periodic">Preset: Periodic</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="body">Preset: Insurance Claim</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-preset="clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="est-layout">
+        <div class="est-left">
+          <div class="card">
+            <div class="card-head-row">
+              <h2>Estimate Details</h2>
+              <button type="button" id="addLineBtn" class="btn btn-primary btn-sm">+ Add Line Item</button>
+            </div>
+            <div class="meta-fields">
+              <label class="field">
+                <span>Customer / Reference</span>
+                <input id="estCustomer" type="text" value="Demo Customer — KA01AB1234" />
+              </label>
+              <label class="field">
+                <span>Vehicle Model</span>
+                <input id="estVehicle" type="text" value="Hyundai Creta SX" />
+              </label>
+              <label class="field">
+                <span>Policy Deductible / File Charge (₹)</span>
+                <input id="estDeductible" type="number" min="0" step="100" value="1000" />
+              </label>
+              <label class="field">
+                <span>Parts Depreciation (%)</span>
+                <input id="estDepreciation" type="number" min="0" max="100" step="5" value="20" />
+              </label>
+            </div>
+
+            <div class="line-items-wrap">
+              <table class="est-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Rate (₹)</th>
+                    <th>GST %</th>
+                    <th>Ins.?</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="estLinesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <aside class="est-right">
+          <div class="card summary-card">
+            <span class="kicker mono">LIVE BREAKDOWN</span>
+            <h2 id="sumVehicleTitle">Hyundai Creta SX</h2>
+
+            <div class="sum-rows">
+              <div class="sum-row"><span>Parts Subtotal</span><strong id="sumParts">₹0</strong></div>
+              <div class="sum-row"><span>Body / Paint Subtotal</span><strong id="sumBody">₹0</strong></div>
+              <div class="sum-row"><span>Labor Subtotal</span><strong id="sumLabor">₹0</strong></div>
+              <div class="sum-row"><span>Consumables</span><strong id="sumConsumables">₹0</strong></div>
+              <div class="sum-row"><span>GST Total</span><strong id="sumGst">₹0</strong></div>
+              <div class="sum-divider"></div>
+              <div class="sum-row sum-total"><span>Gross Estimate</span><strong id="sumGross">₹0</strong></div>
+              <div class="sum-row is-emerald-text"><span>Est. Insurance Covers</span><strong id="sumIns">₹0</strong></div>
+              <div class="sum-row is-amber-text sum-payable"><span>Est. Customer Payable</span><strong id="sumCustomer">₹0</strong></div>
+            </div>
+
+            <p class="tiny-note">
+              Illustrative calculation based on user-entered GST, depreciation, and deductible. Final claim approvals depend on the insurer's surveyor assessment.
+            </p>
+
+            <div class="sum-actions">
+              <button type="button" id="copyQuoteBtn" class="btn btn-primary">Copy Customer Quote</button>
+              <button type="button" id="printQuoteBtn" class="btn btn-secondary">Print / PDF</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AI OPS PROMPT WORKBENCH ==================== -->
+    <section id="tab-prompts" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-intro">
+        <div>
+          <span class="kicker mono">03 // PRACTICAL GENERATIVE AI</span>
+          <h1>AI Ops Prompt Workbench</h1>
+          <p class="lead">
+            Battle-tested prompt templates for service escalations, shift handovers, Excel cleanups, inventory checks, and IT triage. Fill the fields and copy a sharp, structured prompt in seconds.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <button type="button" id="newCustomPromptBtn" class="btn btn-primary btn-sm">+ Save Custom Prompt</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="search" id="promptSearch" placeholder="Search prompts (e.g., escalation, Excel, handover)..." aria-label="Search prompts" />
+        </div>
+        <div class="chip-group" id="promptCats" aria-label="Filter prompt categories">
+          <button type="button" class="filter-chip is-active" data-pcat="all">All</button>
+          <button type="button" class="filter-chip" data-pcat="Customer Care">Customer Care</button>
+          <button type="button" class="filter-chip" data-pcat="Service & Retail">Service &amp; Retail</button>
+          <button type="button" class="filter-chip" data-pcat="Reporting & Excel">Reporting &amp; Excel</button>
+          <button type="button" class="filter-chip" data-pcat="IT & Admin">IT &amp; Admin</button>
+          <button type="button" class="filter-chip" data-pcat="favorites">★ Saved</button>
+        </div>
+      </div>
+
+      <div class="workbench-layout">
+        <div id="promptList" class="prompt-list" aria-label="Prompt templates">
+          <!-- Hydrated by autoops.js -->
+        </div>
+
+        <div class="card prompt-builder" id="promptBuilder">
+          <!-- Hydrated by autoops.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span><strong>AutoOps AI</strong> · Interactive Operations &amp; AI Showcase by Ravi Kiran (Bengaluru)</span>
+    <span class="footer-links">
+      <a href="index.html">3D Portfolio</a>
+      <a href="resume.html">1-Page Resume</a>
+      <a href="cv.html">Full CV</a>
+    </span>
+  </footer>
+
+  <!-- Job Detail & Multi-Lingual Customer Update Dialog -->
+  <dialog id="jobDialog" class="modal-dialog" aria-labelledby="jobDialogTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <span class="kicker mono" id="jobDialogId">JOB-000</span>
+          <h2 id="jobDialogTitle">Job Card</h2>
+        </div>
+        <button type="button" class="icon-close" id="closeJobDialog" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body" id="jobDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Create Job Card Dialog -->
+  <dialog id="createJobDialog" class="modal-dialog" aria-labelledby="createJobTitle">
+    <form id="createJobForm" class="modal-inner" method="dialog">
+      <div class="modal-head">
+        <div>
+          <span class="kicker mono">NEW INTAKE</span>
+          <h2 id="createJobTitle">Create Job Card</h2>
+        </div>
+        <button type="button" class="icon-close" id="closeCreateJob" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body form-grid">
+        <label class="field">
+          <span>Customer Name</span>
+          <input name="customer" type="text" required placeholder="e.g. Arun Kumar" />
+        </label>
+        <label class="field">
+          <span>Vehicle &amp; Reg. No.</span>
+          <input name="vehicle" type="text" required placeholder="e.g. Maruti Baleno · KA05MN4821" />
+        </label>
+        <label class="field">
+          <span>Job Type</span>
+          <select name="type">
+            <option value="Periodic Service">Periodic Service</option>
+            <option value="Body Shop">Body Shop</option>
+            <option value="Insurance Claim">Insurance Claim</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Assigned Technician</span>
+          <input name="tech" type="text" value="Bay 2 — Floor Team" />
+        </label>
+        <label class="field">
+          <span>Estimated Value (₹)</span>
+          <input name="estimate" type="number" min="0" step="100" value="6500" required />
+        </label>
+        <label class="field">
+          <span>Promised ETA</span>
+          <input name="eta" type="text" value="Tomorrow, 4:00 PM" required />
+        </label>
+        <label class="field field-full">
+          <span>Work Summary</span>
+          <textarea name="summary" rows="2" required placeholder="Describe inspection findings or requested service..."></textarea>
+        </label>
+        <div class="modal-actions field-full">
+          <button type="submit" class="btn btn-primary">Create Job Card</button>
+          <button type="button" class="btn btn-ghost" id="cancelCreateJob">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Custom Prompt Dialog -->
+  <dialog id="customPromptDialog" class="modal-dialog" aria-labelledby="customPromptTitle">
+    <form id="customPromptForm" class="modal-inner" method="dialog">
+      <div class="modal-head">
+        <div>
+          <span class="kicker mono">LIBRARY</span>
+          <h2 id="customPromptTitle">Save Custom Prompt</h2>
+        </div>
+        <button type="button" class="icon-close" id="closeCustomPrompt" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body form-grid">
+        <label class="field">
+          <span>Title</span>
+          <input name="title" type="text" required placeholder="e.g. Spare Parts Quote Request" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select name="category">
+            <option value="Service & Retail">Service &amp; Retail</option>
+            <option value="Customer Care">Customer Care</option>
+            <option value="Reporting & Excel">Reporting &amp; Excel</option>
+            <option value="IT & Admin">IT &amp; Admin</option>
+          </select>
+        </label>
+        <label class="field field-full">
+          <span>Short Description</span>
+          <input name="desc" type="text" required placeholder="When should your team use this prompt?" />
+        </label>
+        <label class="field field-full">
+          <span>Prompt Template (use {{field_name}} for live inputs)</span>
+          <textarea name="template" rows="4" required placeholder="Draft a clear message to {{vendor_name}} requesting ETA for {{part_name}}..."></textarea>
+        </label>
+        <div class="modal-actions field-full">
+          <button type="submit" class="btn btn-primary">Save to Workbench</button>
+          <button type="button" class="btn btn-ghost" id="cancelCustomPrompt">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="autoops.js" defer></script>
+</body>
+</html>
