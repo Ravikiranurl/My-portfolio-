@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Kiran — Curriculum Vitae (CV)</title>
+  <meta
+    name="description"
+    content="Comprehensive 2-page A4 Curriculum Vitae (CV) for Ravi Kiran — Technical Advisor, Service & Retail Operations, AI Productivity, and Bengaluru Mobility."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --rule: #cbd5e1;
+      --rule-light: #e2e8f0;
+      --surface: #f8fafc;
+      --page-bg: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 65%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 78px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floating Screen Toolbar (Hidden when printing/saving PDF) */
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 20px);
+    }
+
+    .toolbar-note {
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0 4px;
+    }
+
+    .t-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .t-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .t-btn-primary {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0b0e14;
+      border-color: transparent;
+    }
+
+    .t-btn-primary:hover {
+      background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ecfdf5;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      z-index: 200;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast[hidden] {
+      display: none;
+    }
+
+    .cv-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Exact A4 Sheet */
+    .cv-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--page-bg);
+      padding: 12mm 14mm 10mm;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .cv-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0f172a 0%, #0f172a 64%, #b45309 64%, #d97706 100%);
+    }
+
+    /* Page 1 Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .cv-doc-tag {
+      display: inline-block;
+      font-size: 6.8pt;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 26pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      color: var(--ink);
+    }
+
+    .cv-headline {
+      margin: 5px 0 0;
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cv-status {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cv-contact {
+      text-align: right;
+      font-size: 8pt;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .cv-contact a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .cv-contact strong {
+      color: var(--ink);
+    }
+
+    /* Page 2 Mini Header */
+    .cv-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .cv-mini-head strong {
+      font-size: 11pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .cv-mini-head span {
+      font-size: 7.6pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    .cv-section {
+      margin-top: 12px;
+    }
+
+    .cv-section-title {
+      margin: 0 0 6px;
+      font-size: 8.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cv-section-title::after {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .cv-text {
+      margin: 0;
+      font-size: 8.4pt;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    .cv-text + .cv-text {
+      margin-top: 5px;
+    }
+
+    /* Domain Pillar Cards */
+    .cv-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .cv-pillar {
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--rule-light);
+      border-top: 2.5px solid var(--accent);
+      border-radius: 3px;
+    }
+
+    .cv-pillar h3 {
+      margin: 0 0 3px;
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .cv-pillar p {
+      margin: 0;
+      font-size: 7.6pt;
+      line-height: 1.38;
+      color: var(--ink-secondary);
+    }
+
+    /* Experience Cards */
+    .cv-role {
+      margin-bottom: 11px;
+      padding-left: 10px;
+      border-left: 2.5px solid var(--rule);
+    }
+
+    .cv-role:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-role.is-featured {
+      border-left-color: var(--accent);
+    }
+
+    .cv-role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-role-title {
+      margin: 0;
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cv-role-company {
+      margin: 1px 0 4px;
+      font-size: 8.1pt;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .cv-role-date {
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cv-role-scope {
+      margin: 0 0 4px;
+      font-size: 7.9pt;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .cv-list {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 8.1pt;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+    }
+
+    .cv-list li {
+      margin-bottom: 2.5px;
+    }
+
+    .cv-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Technical Skills Table */
+    .cv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+    }
+
+    .cv-table th,
+    .cv-table td {
+      padding: 6px 9px;
+      border: 1px solid var(--rule-light);
+      vertical-align: top;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .cv-table th {
+      width: 28%;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .cv-table td {
+      color: var(--ink-secondary);
+    }
+
+    /* Education & Certs Grids */
+    .cv-edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cv-box {
+      padding: 9px 11px;
+      background: var(--surface);
+      border: 1px solid var(--rule-light);
+      border-radius: 3px;
+    }
+
+    .cv-box h3 {
+      margin: 0 0 2px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cv-box p {
+      margin: 0;
+      font-size: 7.9pt;
+      color: var(--ink-secondary);
+      line-height: 1.38;
+    }
+
+    .cv-cert-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .cv-cert-item {
+      padding: 7px 10px;
+      background: var(--surface);
+      border: 1px solid var(--rule-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      font-size: 8pt;
+      line-height: 1.38;
+      color: var(--ink-secondary);
+    }
+
+    .cv-cert-item strong {
+      color: var(--ink);
+      display: block;
+      font-size: 8.3pt;
+    }
+
+    /* Languages Matrix */
+    .cv-langs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cv-lang-card {
+      padding: 7px 9px;
+      border: 1px solid var(--rule-light);
+      background: var(--surface);
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    .cv-lang-card strong {
+      display: block;
+      font-size: 8.4pt;
+      color: var(--ink);
+    }
+
+    .cv-lang-card span {
+      display: block;
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    /* Personal Details Grid */
+    .cv-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 18px;
+      font-size: 8pt;
+      line-height: 1.44;
+    }
+
+    .cv-detail-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cv-detail-row strong {
+      min-width: 105px;
+      color: var(--ink);
+    }
+
+    .cv-detail-row span {
+      color: var(--ink-secondary);
+    }
+
+    /* Declaration */
+    .cv-declaration {
+      margin-top: 10px;
+      padding: 8px 11px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 3px;
+      font-size: 7.8pt;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .cv-sign-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 10px;
+      font-size: 8pt;
+      color: var(--ink-secondary);
+    }
+
+    .cv-sign-name {
+      font-weight: 800;
+      font-size: 9pt;
+      color: var(--ink);
+    }
+
+    /* Page Footer */
+    .cv-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--rule-light);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Mobile Preview */
+    @media (max-width: 680px) {
+      body {
+        padding: 108px 8px 36px;
+      }
+
+      .toolbar {
+        flex-wrap: wrap;
+      }
+
+      .cv-page {
+        width: 100%;
+        height: auto;
+        padding: 18px 16px;
+      }
+
+      .cv-header,
+      .cv-role-head,
+      .cv-sign-row,
+      .cv-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .cv-contact {
+        text-align: left;
+      }
+
+      .cv-pillars,
+      .cv-edu-grid,
+      .cv-langs,
+      .cv-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Exact 2-Page A4 PDF Print */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .toolbar,
+      .toast {
+        display: none !important;
+      }
+
+      .cv-stack {
+        gap: 0;
+      }
+
+      .cv-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 12mm 14mm 10mm;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cv-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="region" aria-label="CV actions">
+    <span class="toolbar-note">2-Page A4 · Full CV</span>
+    <button type="button" class="t-btn t-btn-primary" onclick="window.print()">
+      Download PDF / Print
+    </button>
+    <button type="button" class="t-btn" id="copyCvBtn">
+      Copy Plain Text
+    </button>
+    <a class="t-btn" href="resume.html">1-Page Resume</a>
+    <a class="t-btn" href="https://ravikiranurl.github.io/My-portfolio-/">3D Portfolio ↗</a>
+  </div>
+
+  <div class="cv-stack">
+    <!-- ==================== PAGE 1 ==================== -->
+    <article class="cv-page" aria-label="CV Page 1">
+      <header class="cv-header">
+        <div>
+          <span class="cv-doc-tag">Curriculum Vitae</span>
+          <h1 class="cv-name">RAVI KIRAN</h1>
+          <p class="cv-headline">Technical Advisor • Service &amp; Retail Operations • AI Productivity &amp; Mobility</p>
+          <span class="cv-status">Available Full-Time · Immediate / Short Notice</span>
+        </div>
+        <div class="cv-contact">
+          <div>Bengaluru, Karnataka, India</div>
+          <div><a href="tel:+918095793005">+91 80957 93005</a></div>
+          <div><a href="mailto:ravikiranurl@gmail.com">ravikiranurl@gmail.com</a></div>
+          <div><a href="https://ravikiranurl.github.io/My-portfolio-/"><strong>ravikiranurl.github.io/My-portfolio-</strong></a></div>
+          <div><a href="https://ravikirancore.carrd.co">ravikirancore.carrd.co</a></div>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Personal Profile &amp; Career Objective</h2>
+        <p class="cv-text">
+          Dependable, tech-savvy Bengaluru professional with practical, multi-environment experience spanning automotive technical advisory,
+          service &amp; body shop coordination, customer-facing retail floor operations, last-mile parcel delivery, bike taxi mobility,
+          email lead generation, and confidential back-office data operations.
+        </p>
+        <p class="cv-text">
+          Certified by <strong>Bosch Skills India</strong> and holding a <strong>Diploma in Computer Application (DCA)</strong>, actively applying
+          <strong>Generative AI tools</strong> to accelerate research, draft clear customer and team updates, maintain structured logs, and stay sharp on daily tasks.
+          Seeking a full-time role in Bengaluru where clear communication, grounded execution, and modern computer/AI productivity can create immediate value.
+        </p>
+
+        <div class="cv-pillars">
+          <div class="cv-pillar">
+            <h3>Service &amp; Retail Ops</h3>
+            <p>Customer advisory, realistic timelines, cost estimation, stock control, billing coordination, and calm escalation handling.</p>
+          </div>
+          <div class="cv-pillar">
+            <h3>AI &amp; Digital Workflows</h3>
+            <p>Generative AI prompting, drafting &amp; research, Microsoft Excel &amp; Word, structured operational logs, and IT troubleshooting.</p>
+          </div>
+          <div class="cv-pillar">
+            <h3>Field &amp; Mobility</h3>
+            <p>Last-mile parcel delivery, bike taxi trips, Bengaluru route timing, accurate cash &amp; UPI reconciliation, and road safety compliance.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Professional Experience</h2>
+
+        <div class="cv-role is-featured">
+          <div class="cv-role-head">
+            <h3 class="cv-role-title">Technical Advisor / Service &amp; Body Shop Operations</h3>
+            <span class="cv-role-date">Apr 2025 – Oct 2026 | Bengaluru</span>
+          </div>
+          <div class="cv-role-company">Sagar Automobiles</div>
+          <p class="cv-role-scope">Primary technical liaison between service customers, workshop technicians, insurance surveyors, and parts teams.</p>
+          <ul class="cv-list">
+            <li><strong>Customer Advisory &amp; Transparency:</strong> Served as the technical point of contact for customers, clearly explaining vehicle service requirements, realistic repair timelines, and transparent cost estimates.</li>
+            <li><strong>Cross-Functional Floor Coordination:</strong> Coordinated daily service floor and body shop workflows across technicians, insurance surveyors, and parts teams to support smooth progress and on-time vehicle delivery.</li>
+            <li><strong>Issue Resolution &amp; Retention:</strong> Handled escalated customer concerns calmly and professionally, protecting service satisfaction, trust, and repeat workshop visits.</li>
+            <li><strong>Status Communication:</strong> Kept customers and internal teams aligned through clear updates at each stage of repair and handover.</li>
+          </ul>
+        </div>
+
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <h3 class="cv-role-title">Technical Retail Associate</h3>
+            <span class="cv-role-date">Feb 2024 – Mar 2025 | Bengaluru</span>
+          </div>
+          <div class="cv-role-company">Retail &amp; Customer Operations</div>
+          <p class="cv-role-scope">Consultative floor support, inventory execution, billing coordination, and AI-assisted daily documentation.</p>
+          <ul class="cv-list">
+            <li><strong>Customer Guidance &amp; Troubleshooting:</strong> Assisted walk-in and repeat customers with product guidance, troubleshooting questions, and practical recommendations tailored to their needs.</li>
+            <li><strong>Store Operations &amp; Stock Control:</strong> Managed daily store floor tasks, stock tracking, billing coordination, and post-sale customer follow-ups to keep service consistent.</li>
+            <li><strong>AI-Assisted Efficiency:</strong> Applied structured tracking and Generative AI-assisted drafting and research to respond faster, maintain accurate daily notes, and stay organized across busy shifts.</li>
+          </ul>
+        </div>
+
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <h3 class="cv-role-title">Delivery Executive &amp; Bike Taxi Partner</h3>
+            <span class="cv-role-date">Jul 2022 – Jan 2024 &amp; Nov 2026 – Present | Bengaluru</span>
+          </div>
+          <div class="cv-role-company">On-Demand Mobility &amp; Last-Mile Logistics</div>
+          <p class="cv-role-scope">High-volume urban last-mile parcel logistics and two-wheeler passenger mobility across Bengaluru.</p>
+          <ul class="cv-list">
+            <li><strong>Smart Route Execution:</strong> Completed high-volume last-mile deliveries and two-wheeler passenger trips across Bengaluru using practical route planning and traffic timing awareness.</li>
+            <li><strong>Safety &amp; Rider Standards:</strong> Maintained strong rider ratings, safe parcel and passenger handling, and disciplined compliance with road safety and traffic rules.</li>
+            <li><strong>Payment Reconciliation:</strong> Managed accurate end-of-trip cash and digital/UPI payment settlements without discrepancies.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="cv-footer">
+        <span>Ravi Kiran · Curriculum Vitae · Bengaluru, Karnataka</span>
+        <span>Page 1 of 2</span>
+      </footer>
+    </article>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <article class="cv-page" aria-label="CV Page 2">
+      <div class="cv-mini-head">
+        <strong>RAVI KIRAN</strong>
+        <span>Curriculum Vitae · Continued</span>
+      </div>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Professional Experience (Continued)</h2>
+
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <h3 class="cv-role-title">Email Marketing &amp; Lead Generation Associate</h3>
+            <span class="cv-role-date">Feb 2022 – Jun 2022 | Bengaluru</span>
+          </div>
+          <div class="cv-role-company">Instant Solutions Associates</div>
+          <ul class="cv-list">
+            <li><strong>Targeted Campaigns:</strong> Executed targeted email outreach campaigns and tested subject lines and send timings to improve lead conversion rates.</li>
+            <li><strong>Segmentation &amp; Tracking:</strong> Segmented outreach lists and tracked campaign performance consistently to support organized lead follow-up.</li>
+          </ul>
+        </div>
+
+        <div class="cv-role">
+          <div class="cv-role-head">
+            <h3 class="cv-role-title">Back Office Executive</h3>
+            <span class="cv-role-date">Feb 2021 – Jun 2021 | Bengaluru</span>
+          </div>
+          <div class="cv-role-company">Taurus BPO</div>
+          <ul class="cv-list">
+            <li><strong>Confidential Record Accuracy:</strong> Maintained digital inpatient care logs and performed careful data quality checks with high accuracy and strict confidentiality.</li>
+            <li><strong>Operational Reporting:</strong> Organized large operational datasets and flagged discrepancies early to keep downstream reporting reliable.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Technical Skills &amp; Competencies Matrix</h2>
+        <table class="cv-table">
+          <tbody>
+            <tr>
+              <th>Automotive &amp; Service</th>
+              <td>Technical Advisory, Body Shop Workflow Coordination, Service Cost Estimation, Repair Timeline Planning, Technician / Insurance Surveyor / Parts Team Liaison</td>
+            </tr>
+            <tr>
+              <th>Retail &amp; Customer Ops</th>
+              <td>Walk-In &amp; Repeat Customer Support, Product Guidance, Troubleshooting, Escalated Issue Resolution, Store Floor Management, Stock Control, Billing Coordination, Post-Sale Follow-Up</td>
+            </tr>
+            <tr>
+              <th>AI &amp; Office Tools</th>
+              <td>Generative AI Tools &amp; Prompting, AI-Assisted Drafting &amp; Research, Microsoft Excel &amp; Word, Structured Data Logs, Data Quality Checks, Basic IT Troubleshooting</td>
+            </tr>
+            <tr>
+              <th>Field &amp; Mobility</th>
+              <td>Last-Mile Parcel Delivery, Two-Wheeler Bike Taxi Mobility, Bengaluru Route Timing &amp; Navigation, Cash &amp; UPI Reconciliation, Safe Handling, Road Safety Compliance</td>
+            </tr>
+            <tr>
+              <th>Marketing &amp; Data</th>
+              <td>Targeted Email Campaigns, Subject Line &amp; Send-Time Testing, Outreach List Segmentation, Campaign Performance Tracking, Confidential Dataset Organization</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Education</h2>
+        <div class="cv-edu-grid">
+          <div class="cv-box">
+            <h3>Pre-University Course (PUC)</h3>
+            <p>National Institute of Open Schooling (NIOS), Bengaluru</p>
+          </div>
+          <div class="cv-box">
+            <h3>SSLC (10th Standard)</h3>
+            <p>Manahil English High School, Bengaluru</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Certifications &amp; Training</h2>
+        <div class="cv-cert-list">
+          <div class="cv-cert-item">
+            <strong>Bosch Skills India — Automotive &amp; Technical Training</strong>
+            Industry-aligned practical foundation in automotive fundamentals, technical advisory readiness, and structured service operations.
+          </div>
+          <div class="cv-cert-item">
+            <strong>Diploma in Computer Application (DCA)</strong>
+            Hands-on training in core office computing, Microsoft Excel &amp; Word, structured record-keeping, and digital productivity.
+          </div>
+          <div class="cv-cert-item">
+            <strong>Magic Bus Youth Skilling Program</strong>
+            Workplace readiness, professional communication, customer-facing confidence, and collaborative team execution.
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Languages</h2>
+        <div class="cv-langs">
+          <div class="cv-lang-card">
+            <strong>English</strong>
+            <span>Customer &amp; Office Work</span>
+          </div>
+          <div class="cv-lang-card">
+            <strong>Kannada</strong>
+            <span>Bengaluru Local Fluency</span>
+          </div>
+          <div class="cv-lang-card">
+            <strong>Hindi</strong>
+            <span>Conversational / Floor</span>
+          </div>
+          <div class="cv-lang-card">
+            <strong>Tamil</strong>
+            <span>Conversational / Floor</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Personal &amp; Availability Details</h2>
+        <div class="cv-details-grid">
+          <div class="cv-detail-row"><strong>Base Location:</strong><span>Bengaluru, Karnataka, India</span></div>
+          <div class="cv-detail-row"><strong>Availability:</strong><span>Full-time · Short / Immediate Notice</span></div>
+          <div class="cv-detail-row"><strong>Work Environments:</strong><span>Customer floors, field ops &amp; desk/AI workflows</span></div>
+          <div class="cv-detail-row"><strong>References:</strong><span>Available upon request</span></div>
+        </div>
+
+        <div class="cv-declaration">
+          <strong>Declaration:</strong> I hereby declare that the information provided in this Curriculum Vitae is true, accurate, and complete to the best of my knowledge and belief.
+        </div>
+
+        <div class="cv-sign-row">
+          <div>
+            <div>Place: <strong>Bengaluru, Karnataka</strong></div>
+          </div>
+          <div style="text-align: right;">
+            <div class="cv-sign-name">Ravi Kiran</div>
+            <div style="font-size: 7.4pt; color: var(--ink-muted);">ravikiranurl@gmail.com · +91 80957 93005</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="cv-footer">
+        <span>Interactive 3D Portfolio: ravikiranurl.github.io/My-portfolio-</span>
+        <span>Page 2 of 2</span>
+      </footer>
+    </article>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Plain-text CV copied!</div>
+
+  <script>
+    const plainTextCv = `RAVI KIRAN — CURRICULUM VITAE (CV)
+Technical Advisor | Service & Retail Operations | AI Productivity & Mobility
+Bengaluru, Karnataka, India | +91 80957 93005 | ravikiranurl@gmail.com
+3D Portfolio: https://ravikiranurl.github.io/My-portfolio-/
+Profile Card: https://ravikirancore.carrd.co
+Availability: Full-time roles on short / immediate notice
+
+PERSONAL PROFILE & CAREER OBJECTIVE
+Dependable, tech-savvy Bengaluru professional with practical, multi-environment experience spanning automotive technical advisory, service & body shop coordination, customer-facing retail floor operations, last-mile parcel delivery, bike taxi mobility, email lead generation, and confidential back-office data operations. Certified by Bosch Skills India with a Diploma in Computer Application (DCA), actively applying Generative AI tools to accelerate research, draft clear updates, maintain structured logs, and stay sharp on daily tasks.
+
+PROFESSIONAL EXPERIENCE
+
+1. Technical Advisor / Service & Body Shop Operations — Sagar Automobiles
+   Apr 2025 – Oct 2026 | Bengaluru
+   - Served as the technical point of contact for customers, clearly explaining vehicle service needs, realistic repair timelines, and transparent cost estimates.
+   - Coordinated daily service floor and body shop workflows across technicians, insurance surveyors, and parts teams for on-time vehicle delivery.
+   - Handled escalated customer concerns calmly and professionally to maintain service satisfaction and repeat visits.
+   - Kept customers and internal teams aligned through clear status updates across repair and handover stages.
+
+2. Technical Retail Associate — Retail & Customer Operations
+   Feb 2024 – Mar 2025 | Bengaluru
+   - Assisted walk-in and repeat customers with product guidance, troubleshooting questions, and practical recommendations.
+   - Managed store floor tasks, stock tracking, billing coordination, and post-sale customer follow-ups.
+   - Applied structured tracking and Generative AI-assisted drafting and research to respond faster and keep organized daily notes.
+
+3. Delivery Executive & Bike Taxi Partner — On-Demand Mobility & Last-Mile Logistics
+   Jul 2022 – Jan 2024 & Nov 2026 – Present | Bengaluru
+   - Completed high-volume last-mile deliveries and two-wheeler passenger trips across Bengaluru using smart route planning and traffic timing awareness.
+   - Maintained strong rider ratings, safe handling, and disciplined road safety compliance.
+   - Managed accurate end-of-trip cash and digital/UPI payment settlements.
+
+4. Email Marketing & Lead Generation Associate — Instant Solutions Associates
+   Feb 2022 – Jun 2022 | Bengaluru
+   - Executed targeted email campaigns and tested subject lines and send times to improve lead conversion rates.
+   - Segmented outreach lists and tracked campaign performance to support consistent lead follow-up.
+
+5. Back Office Executive — Taurus BPO
+   Feb 2021 – Jun 2021 | Bengaluru
+   - Maintained digital inpatient care logs and performed data quality checks with high accuracy and confidentiality.
+   - Organized large operational datasets and flagged discrepancies early to keep reporting reliable.
+
+TECHNICAL SKILLS & COMPETENCIES MATRIX
+- Automotive & Service: Technical Advisory, Body Shop Workflow Coordination, Service Cost Estimation, Repair Timeline Planning, Technician / Insurance Surveyor / Parts Team Liaison
+- Retail & Customer Ops: Customer Support, Product Guidance, Troubleshooting, Escalated Issue Resolution, Store Floor Management, Stock Control, Billing Coordination, Post-Sale Follow-Up
+- AI & Office Tools: Generative AI Tools & Prompting, AI-Assisted Drafting & Research, Microsoft Excel & Word, Structured Data Logs, Data Quality Checks, IT Troubleshooting
+- Field & Mobility: Last-Mile Parcel Delivery, Bike Taxi Mobility, Bengaluru Route Timing, Cash & UPI Reconciliation, Safe Handling, Road Safety Compliance
+- Marketing & Data: Targeted Email Campaigns, Subject Line & Send-Time Testing, List Segmentation, Campaign Performance Tracking, Confidential Dataset Organization
+
+EDUCATION
+- Pre-University Course (PUC) — National Institute of Open Schooling (NIOS), Bengaluru
+- SSLC (10th Standard) — Manahil English High School, Bengaluru
+
+CERTIFICATIONS & TRAINING
+- Bosch Skills India — Automotive & Technical Training
+- Diploma in Computer Application (DCA)
+- Magic Bus Youth Skilling Program
+
+LANGUAGES
+English | Kannada | Hindi | Tamil
+
+PERSONAL & AVAILABILITY DETAILS
+- Base Location: Bengaluru, Karnataka, India
+- Availability: Full-time, short / immediate notice
+- Work Environments: Customer floors, field operations, and computer/AI-assisted desk workflows
+- References: Available upon request
+
+Declaration: I hereby declare that the information provided in this Curriculum Vitae is true, accurate, and complete to the best of my knowledge and belief.
+Place: Bengaluru, Karnataka — Ravi Kiran`;
+
+    document.getElementById("copyCvBtn").addEventListener("click", async () => {
+      const toast = document.getElementById("toast");
+      try {
+        await navigator.clipboard.writeText(plainTextCv);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = plainTextCv;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2400);
+    });
+  </script>
+</body>
+</html>
