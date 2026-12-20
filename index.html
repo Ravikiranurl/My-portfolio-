@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Kiran — 3D Interactive Portfolio</title>
+  <meta
+    name="description"
+    content="Interactive 3D portfolio of Ravi Kiran — Technical Advisor, Service & Retail Operations, AI Productivity, and Bengaluru Mobility."
+  />
+  <meta name="theme-color" content="#070a10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed Full-Viewport 3D Stage -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <canvas id="sceneCanvas"></canvas>
+    <div class="stage-vignette"></div>
+    <div class="stage-grain"></div>
+  </div>
+
+  <!-- Interactive 3D Hover Tooltip -->
+  <div id="sceneTooltip" class="scene-tooltip" hidden>
+    <span class="tooltip-dot"></span>
+    <span id="sceneTooltipText">Subsystem</span>
+  </div>
+
+  <!-- Top Progress Line -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Floating Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#hero" aria-label="Ravi Kiran Home">
+        <span class="brand-mark">RK</span>
+        <span class="brand-text">
+          <strong class="brand-name">Ravi Kiran</strong>
+          <span class="brand-sub">Bengaluru · IN</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#pillars" data-nav="pillars">Skills</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#credentials" data-nav="credentials">Credentials</a>
+        <a href="#inspector" data-nav="inspector">3D Studio</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="motionToggleBtn"
+          class="icon-btn"
+          type="button"
+          title="Toggle reduced motion"
+          aria-pressed="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <span class="btn-label-desktop" id="motionToggleLabel">Motion On</span>
+        </button>
+
+        <button id="openResumeBtn" class="header-cta" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Resume</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Side Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Section progress">
+    <button type="button" class="chapter-dot is-active" data-target="hero" aria-label="Overview">
+      <span class="chapter-dot-tip">00 Overview</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="pillars" aria-label="Core Skills">
+      <span class="chapter-dot-tip">01 Core Pillars</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="experience" aria-label="Experience">
+      <span class="chapter-dot-tip">02 Experience</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="credentials" aria-label="Credentials">
+      <span class="chapter-dot-tip">03 Credentials</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="inspector" aria-label="3D Studio">
+      <span class="chapter-dot-tip">04 3D Studio</span>
+    </button>
+    <button type="button" class="chapter-dot" data-target="contact" aria-label="Contact">
+      <span class="chapter-dot-tip">05 Contact</span>
+    </button>
+  </aside>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-dock" aria-label="Quick navigation">
+    <a href="#hero" data-nav="hero">Home</a>
+    <a href="#pillars" data-nav="pillars">Skills</a>
+    <a href="#experience" data-nav="experience">Work</a>
+    <a href="#inspector" data-nav="inspector">3D</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main">
+    <!-- 00 HERO -->
+    <section id="hero" class="section section-hero" data-chapter="hero">
+      <div class="section-inner hero-layout">
+        <div class="hero-copy reveal is-visible">
+          <div class="status-pill">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span id="heroAvailability">Available for full-time roles · Immediate / Short notice</span>
+          </div>
+
+          <p class="eyebrow">
+            <span class="mono">SYS // 12.9716° N · 77.5946° E</span>
+          </p>
+
+          <h1 class="hero-title" id="heroName">Ravi Kiran</h1>
+
+          <p class="hero-role" id="heroRoleLine">
+            Technical Advisor • Service &amp; Retail Operations • AI Productivity &amp; Mobility
+          </p>
+
+          <p class="hero-summary" id="heroSummary">
+            Dependable, tech-savvy Bengaluru professional with practical experience in automotive technical advisory,
+            retail floor operations, last-mile delivery, bike taxi mobility, and back-office work.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#inspector">
+              <span>Explore 3D Hub</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#experience">
+              <span>View Experience</span>
+            </a>
+            <button class="btn btn-ghost" id="heroCopyEmailBtn" type="button">
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-facts" aria-label="Quick profile facts">
+            <div class="fact-item">
+              <span class="fact-value mono">05</span>
+              <span class="fact-label">Roles</span>
+            </div>
+            <div class="fact-divider" aria-hidden="true"></div>
+            <div class="fact-item">
+              <span class="fact-value mono">03</span>
+              <span class="fact-label">Certifications</span>
+            </div>
+            <div class="fact-divider" aria-hidden="true"></div>
+            <div class="fact-item">
+              <span class="fact-value mono">04</span>
+              <span class="fact-label">Languages</span>
+            </div>
+            <div class="fact-divider" aria-hidden="true"></div>
+            <div class="fact-item">
+              <span class="fact-value mono">BLR</span>
+              <span class="fact-label">Bengaluru, KA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage-hint" aria-hidden="true">
+          <div class="stage-callout glass-chip">
+            <span class="chip-dot chip-amber"></span>
+            <span class="mono">Drag anywhere to orbit · Scroll to morph</span>
+          </div>
+          <div class="scroll-cue">
+            <span class="mono">Scroll</span>
+            <span class="scroll-line"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 CORE PILLARS -->
+    <section id="pillars" class="section section-pillars" data-chapter="pillars">
+      <div class="section-inner split-left">
+        <div class="panel-column reveal">
+          <div class="section-header">
+            <span class="section-index mono">01 // CORE PILLARS</span>
+            <h2 class="section-title">Three domains,<br />one precision system.</h2>
+            <p class="section-lead">
+              Select a pillar to isolate its subsystem inside the 3D assembly and explore the tools behind it.
+            </p>
+          </div>
+
+          <div id="pillarTabs" class="pillar-tabs" role="tablist" aria-label="Core skill pillars">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div id="pillarDetail" class="glass-card pillar-detail" role="tabpanel" aria-live="polite">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 EXPERIENCE -->
+    <section id="experience" class="section section-experience" data-chapter="experience">
+      <div class="section-inner split-right">
+        <div class="panel-column wide-column reveal">
+          <div class="section-header">
+            <span class="section-index mono">02 // EXPERIENCE</span>
+            <h2 class="section-title">Track record across<br />floor, field &amp; desk.</h2>
+            <p class="section-lead">
+              Five practical roles in Bengaluru spanning automotive technical advisory, retail operations, last-mile mobility, email marketing, and back-office data quality.
+            </p>
+          </div>
+
+          <div class="experience-view-toggle">
+            <div class="segment-group" role="tablist" aria-label="Experience view mode">
+              <button type="button" class="segment-btn is-active" id="expModeFocus" data-exp-mode="focus" role="tab" aria-selected="true">
+                Orbital Focus
+              </button>
+              <button type="button" class="segment-btn" id="expModeAll" data-exp-mode="all" role="tab" aria-selected="false">
+                Full Timeline
+              </button>
+            </div>
+            <span class="mono muted-caption">Selecting a role rotates the 3D beacon ring</span>
+          </div>
+
+          <div id="experienceFocusView" class="experience-focus-layout">
+            <div id="experienceSelector" class="experience-selector" role="tablist" aria-label="Career roles">
+              <!-- Populated by app.js -->
+            </div>
+            <article id="experienceActiveCard" class="glass-card experience-detail" role="tabpanel" aria-live="polite">
+              <!-- Populated by app.js -->
+            </article>
+          </div>
+
+          <div id="experienceTimelineView" class="experience-timeline" hidden>
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 CREDENTIALS & LANGUAGES -->
+    <section id="credentials" class="section section-credentials" data-chapter="credentials">
+      <div class="section-inner center-wide">
+        <div class="section-header align-center reveal">
+          <span class="section-index mono">03 // FOUNDATIONS</span>
+          <h2 class="section-title">Certifications, education &amp; languages.</h2>
+          <p class="section-lead">
+            Practical technical training paired with multi-lingual communication across Bengaluru's customer and operations landscape.
+          </p>
+        </div>
+
+        <div class="credentials-grid reveal">
+          <div class="glass-card cred-block">
+            <div class="card-kicker mono">CERTIFICATIONS</div>
+            <div id="certificationsList" class="cert-list">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="glass-card cred-block">
+            <div class="card-kicker mono">EDUCATION</div>
+            <div id="educationList" class="edu-list">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="card-kicker mono spacer-top">PROFILE SUMMARY</div>
+            <p class="body-muted" id="additionalDetailsText"></p>
+          </div>
+
+          <div class="glass-card cred-block">
+            <div class="card-kicker mono">LANGUAGES</div>
+            <div id="languagesGrid" class="lang-grid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 INTERACTIVE 3D STUDIO -->
+    <section id="inspector" class="section section-inspector" data-chapter="inspector">
+      <div class="section-inner inspector-layout">
+        <div class="inspector-header reveal">
+          <span class="section-index mono">04 // INTERACTIVE 3D STUDIO</span>
+          <h2 class="section-title">Inspect the Tri-Core Hub.</h2>
+          <p class="section-lead">
+            Drag to orbit 360°, scroll or pinch to zoom, switch studio lighting, and separate each layer to inspect the geometry representing Ravi's core disciplines.
+          </p>
+        </div>
+
+        <div class="inspector-legend reveal">
+          <span class="legend-item"><i class="legend-dot amber"></i>Champagne Meridian Rings</span>
+          <span class="legend-item"><i class="legend-dot cyan"></i>Obsidian Facet Core</span>
+          <span class="legend-item"><i class="legend-dot emerald"></i>Star Constellations</span>
+        </div>
+
+        <div class="inspector-spacer" aria-hidden="true"></div>
+
+        <!-- Bottom Floating Controls Dock -->
+        <div class="studio-dock glass-card reveal" aria-label="3D studio controls">
+          <div class="dock-group">
+            <span class="dock-label mono">Camera</span>
+            <div id="presetButtons" class="pill-row">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="dock-group">
+            <span class="dock-label mono">Lighting</span>
+            <div id="moodButtons" class="pill-row">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="dock-group dock-slider-group">
+            <div class="dock-slider-head">
+              <label for="explodeSlider" class="dock-label mono">Explode Layers</label>
+              <span id="explodeValue" class="mono dock-value">15%</span>
+            </div>
+            <input id="explodeSlider" type="range" min="0" max="100" value="15" />
+          </div>
+
+          <div class="dock-group dock-actions">
+            <button id="autoRotateBtn" class="control-chip is-active" type="button" aria-pressed="true">
+              Auto-Orbit
+            </button>
+            <button id="resetCameraBtn" class="control-chip" type="button">
+              Replay Zoom
+            </button>
+          </div>
+
+          <div class="dock-telemetry mono" aria-label="Live renderer status">
+            <span id="telemetryEngine">INIT</span>
+            <span aria-hidden="true">·</span>
+            <span id="telemetryFps">-- FPS</span>
+            <span aria-hidden="true">·</span>
+            <span id="telemetryAngles">0° / 0°</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 CONTACT -->
+    <section id="contact" class="section section-contact" data-chapter="contact">
+      <div class="section-inner split-right">
+        <div class="panel-column wide-column reveal">
+          <div class="section-header">
+            <span class="section-index mono">05 // CONNECT</span>
+            <h2 class="section-title">Ready to contribute<br />on day one.</h2>
+            <p class="section-lead">
+              Open to full-time opportunities across technical advisory, service &amp; retail operations, field logistics, and AI-assisted workflows in Bengaluru.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-cards">
+              <button type="button" class="glass-card contact-card" data-copy-value="ravikiranurl@gmail.com" data-copy-label="Email copied">
+                <span class="contact-kicker mono">EMAIL · CLICK TO COPY</span>
+                <strong class="contact-val">ravikiranurl@gmail.com</strong>
+                <span class="contact-hint">Opens clipboard instantly</span>
+              </button>
+
+              <button type="button" class="glass-card contact-card" data-copy-value="+91 80957 93005" data-copy-label="Phone number copied">
+                <span class="contact-kicker mono">PHONE · CLICK TO COPY</span>
+                <strong class="contact-val">+91 80957 93005</strong>
+                <span class="contact-hint">Call or WhatsApp ready</span>
+              </button>
+
+              <a class="glass-card contact-card" href="https://ravikirancore.carrd.co" target="_blank" rel="noopener noreferrer">
+                <span class="contact-kicker mono">PROFILE LINK</span>
+                <strong class="contact-val">ravikirancore.carrd.co ↗</strong>
+                <span class="contact-hint">External card profile</span>
+              </a>
+
+              <div class="glass-card contact-card is-static">
+                <span class="contact-kicker mono">BASE LOCATION</span>
+                <strong class="contact-val">Bengaluru, Karnataka</strong>
+                <span class="contact-hint">Short / immediate notice</span>
+              </div>
+            </div>
+
+            <form id="contactForm" class="glass-card contact-form" novalidate>
+              <div class="card-kicker mono">QUICK MESSAGE COMPOSER</div>
+              <p class="body-muted">
+                Draft a quick note to launch in your email app or copy directly to your clipboard.
+              </p>
+
+              <div class="form-field">
+                <label for="senderName">Your Name / Team</label>
+                <input id="senderName" name="senderName" type="text" placeholder="e.g. Hiring Manager, Service Ops" required />
+              </div>
+
+              <div class="form-field">
+                <label for="senderRole">Role / Topic</label>
+                <input id="senderRole" name="senderRole" type="text" placeholder="e.g. Technical Advisor Opportunity" required />
+              </div>
+
+              <div class="form-field">
+                <label for="senderMessage">Message</label>
+                <textarea id="senderMessage" name="senderMessage" rows="3" placeholder="Hi Ravi, we'd love to discuss a role in Bengaluru..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <span>Open Email Draft</span>
+                </button>
+                <button type="button" id="copyDraftBtn" class="btn btn-secondary">
+                  <span>Copy Message</span>
+                </button>
+              </div>
+              <p id="formFeedback" class="form-feedback mono" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Ravi Kiran</strong>
+        <span class="muted">Bengaluru, Karnataka · 12.9716° N, 77.5946° E</span>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:ravikiranurl@gmail.com">Email</a>
+        <a href="tel:+918095793005">Call</a>
+        <a href="https://ravikirancore.carrd.co" target="_blank" rel="noopener noreferrer">Carrd</a>
+        <button type="button" class="link-btn" id="footerResumeBtn">Printable Resume</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Accessible Resume Dialog -->
+  <dialog id="resumeDialog" class="resume-dialog" closedby="any" aria-labelledby="resumeDialogTitle">
+    <div class="resume-dialog-inner">
+      <div class="resume-dialog-head">
+        <div>
+          <span class="mono muted-caption">STRUCTURED RESUME VIEW</span>
+          <h2 id="resumeDialogTitle">Ravi Kiran</h2>
+        </div>
+        <div class="resume-head-actions">
+          <button type="button" id="printResumeBtn" class="btn btn-primary btn-sm">Print / Save PDF</button>
+          <button type="button" id="closeResumeBtn" class="icon-btn" aria-label="Close resume dialog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="resumeDialogBody" class="resume-sheet">
+        <!-- Hydrated from data.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Live Region -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Three.js UMD CDN (compatible with both HTTP and local file:// double-click) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="scene-fallback.js" defer></script>
+  <script src="scene3d.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
